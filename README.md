@@ -1,5 +1,7 @@
 # Four isospectral flat tori in dimension five and eight in dimension six
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25618717.svg)](https://doi.org/10.5281/zenodo.25618717)
+
 **bigjokker · Research preprint · Version 1.0.0 · 25 December 2026**
 
 [Read the paper](paper.pdf) · [TeX source](paper.tex) · [Verification guide](VERIFY.md) · [Data](data.json) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
