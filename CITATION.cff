@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using its examples or checks."
+title: "Four isospectral flat tori in dimension five and eight in dimension six"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Four pairwise non-isometric flat tori of dimension five share one Laplace spectrum on functions. A second construction gives eight such tori of dimension six. All twelve have orthogonally indecomposable frequency lattices. The preprint includes hand proofs, explicit bases and a standard-library Python verifier. MIT covers the code and CC BY 4.0 covers the paper, documentation and data."
+keywords:
+  - "flat tori"
+  - "isospectral manifolds"
+  - "lattices"
+  - "theta series"
+  - "Laplace spectrum"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Four isospectral flat tori in dimension five and eight in dimension six"
+  year: 2026
+  version: "1.0.0"
+  notes: "Research preprint with data and verification software, 25 December 2026."

@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,71,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\setlength{\headheight}{15pt}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{ink}Isospectral flat tori in dimensions five and six\hfil bigjokker\enspace / \enspace v1.0.0}%
+ \def\@oddfoot{\hfil\small\sffamily\thepage\hfil}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\hypersetup{pdftitle={Four isospectral flat tori in dimension five and eight in dimension six},pdfauthor={bigjokker}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\emergencystretch=1em
+\title{\vspace{-2em}\color{ink}Four isospectral flat tori in dimension five\\and eight in dimension six}
+\author{bigjokker}
+\date{25 December 2026 \quad$\cdot$\quad Version 1.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Four flat tori of dimension five have the same Laplace spectrum on functions, yet no two are isometric. We give explicit constructions of these four tori and of eight tori with the same property in dimension six. None of the twelve tori is a Riemannian product of flat tori of lower dimension. Length-preserving bijections between frequency lattices prove equality of the spectra. Inner products between vectors on shells containing just one antipodal pair distinguish the isometry classes. Short bases rule out products. The proofs can be checked by hand. In the notation of M{\aa}rdby, Rowlett and Rydell this gives $\flat_5\ge4$ and $\flat_6\ge8$. A short Python program using only the standard library rechecks the finite data.
+\end{abstract}
+
+\section{Statement}
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] There are four flat tori of dimension five that are pairwise non-isometric and have the same eigenvalues, with multiplicities, of the Laplace operator on functions.
+\item[(b)] There are eight flat tori of dimension six with the same two properties.
+\item[(c)] None of these twelve tori is isometric to a Riemannian product of two flat tori of positive dimension.
+\end{enumerate}
+\end{theorem}
+
+The spectrum records how many frequency vectors have each squared length. It does not record their pairwise angles explicitly. Both constructions exploit this loss of information. In Section~\ref{sec:five} we change signs and coordinates according to congruences. In Section~\ref{sec:six} we permute the lifts of binary matrices according to their kernels. Each map preserves lengths, yet a few inner products rule out a single isometry. The same short-vector criterion (Lemma~\ref{lem:short}) proves part (c) in both dimensions.
+
+\paragraph{Comparison.} M{\aa}rdby, Rowlett and Rydell~\cite[v1, printed p.~7]{MRR} use the choir number $\flat_n$ for the largest size of a collection of pairwise non-isometric flat $n$-tori with one spectrum. Theorem~\ref{thm:main} gives
+\[
+  \flat_5\ \ge\ 4,\qquad \flat_6\ \ge\ 8 .
+\]
+These lower bounds rule out the values $\flat_5=2$ and $\flat_6=3$ proposed in the Outlook of the 2024 preprint~\cite[v1, printed p.~8]{MRR}. Part (c) adds a restriction absent from the definition of $\flat_n$ and also satisfied by the six-dimensional triple of~\cite[v1, Theorem~4]{MRR}. The comparison refers specifically to arXiv version~1. The journal citation is included for reference.
+
+\paragraph{Scope.} We make no claim about upper bounds for $\flat_5$ or $\flat_6$, about the total number of isometry classes in either spectrum, about other members of the families in which these examples lie, or about priority.
+
+\section{Frequency lattices, periods and spectra}\label{sec:freq}
+
+Let $E$ be a Euclidean space of dimension $n$ and $\Gamma\subset E$ a lattice. Its dual is $\Gamma^*=\{\xi\in E:\pair{\xi}{\gamma}\in\Z\text{ for all }\gamma\in\Gamma\}$, and $\Gamma^{**}=\Gamma$. On the flat torus $T=E/\Gamma$ the functions $e_\xi(t)=\exp(2\pi i\pair{\xi}{t})$ with $\xi\in\Gamma^*$ are well defined and satisfy
+\[
+  -\Delta e_\xi = 4\pi^2\pair{\xi}{\xi}\,e_\xi ,
+\]
+and by Fourier series they form a complete orthogonal system of $L^2(T)$. Hence the eigenvalues of the Laplace operator on functions are the numbers $4\pi^2 m$, and the multiplicity of $4\pi^2m$ is $r_{\Gamma^*}(m)=\#\{\xi\in\Gamma^*:\pair{\xi}{\xi}=m\}$. We call $\Lambda=\Gamma^*$ the \emph{frequency lattice} and $\Gamma=\Lambda^*$ the \emph{period lattice} of $T$. Two tori have the same function spectrum exactly when their frequency lattices have the same representation numbers $r(m)$ for every $m$, that is, the same theta series. The factor $4\pi^2$ is common to all tori and plays no further role.
+
+Two flat tori $E/\Gamma$ and $E'/\Gamma'$ are isometric exactly when some linear isometry $\varphi\colon E\to E'$ satisfies $\varphi(\Gamma)=\Gamma'$. Such a map descends to the quotient. Conversely, an isometry lifts to an affine isometry of the universal covers whose linear part carries the translation lattices onto one another. A linear isometry preserves inner products, so $\varphi(\Gamma)=\Gamma'$ if and only if $\varphi(\Gamma^*)=\Gamma'^*$. Therefore \emph{two tori are isometric if and only if their frequency lattices are isometric}, and we work with frequency lattices throughout.
+
+\paragraph{Coordinates.} Each frequency lattice below is a subgroup $\Lambda\subset\Z^n$ of finite index, written with integer row vectors, together with a positive definite quadratic form $Q(v)=vGv^t$ with real symmetric matrix $G$, and $\pair{u}{v}=uGv^t$. The torus is $E/\Lambda^*$ with $E=(\R^n,\pair{\cdot}{\cdot})$ and $\Lambda^*=\{t\in\R^n:tG\lambda^t\in\Z\text{ for all }\lambda\in\Lambda\}$. Its eigenvalues are $4\pi^2Q(\lambda)$, $\lambda\in\Lambda$. An isometry between two lattices $\Lambda,\Lambda'\subset\Z^n$ with the same $G$ is a linear bijection of $\R^n$ preserving $\pair{\cdot}{\cdot}$ and mapping $\Lambda$ onto $\Lambda'$. It need not preserve $\Z^n$. A \emph{line} is a pair $\{v,-v\}$ of nonzero vectors, and the \emph{shell} of $m$ is the set of lattice vectors of squared length $m$.
+
+\paragraph{Orthogonal decompositions.} A lattice $\Lambda$ is \emph{orthogonally decomposable} if $\Lambda=\Lambda_1\oplus\Lambda_2$ with $\Lambda_1,\Lambda_2\ne0$ and $\pair{\Lambda_1}{\Lambda_2}=0$, and \emph{orthogonally indecomposable} otherwise. In~\cite[v1, p.~7]{MRR} a lattice is called reducible if it is the direct sum of two lower-dimensional lattices, and the proof of their Theorem~4 uses that the two summands are orthogonal. We use the explicit term to avoid ambiguity.
+
+\begin{lemma}\label{lem:dual}
+A lattice $\Lambda$ is orthogonally decomposable if and only if $\Lambda^*$ is. A flat torus $E/\Gamma$ is isometric to a Riemannian product of two flat tori of positive dimension if and only if $\Gamma$ is orthogonally decomposable.
+\end{lemma}
+
+\begin{proof}
+If $\Lambda=\Lambda_1\oplus\Lambda_2$ orthogonally, with $E_i$ the span of $\Lambda_i$, then $E=E_1\perp E_2$ and $\Lambda^*=\Lambda_1^*\oplus\Lambda_2^*$, where $\Lambda_i^*$ is the dual inside $E_i$. Indeed $\pair{\xi_1+\xi_2}{\lambda_1+\lambda_2}=\pair{\xi_1}{\lambda_1}+\pair{\xi_2}{\lambda_2}$ is an integer for all $\lambda_i\in\Lambda_i$ exactly when both terms are. Applying this to $\Lambda^*$ gives the converse, since $\Lambda^{**}=\Lambda$. The product $(E_1/\Gamma_1)\times(E_2/\Gamma_2)$ is the torus of the lattice $\Gamma_1\oplus\Gamma_2$ in $E_1\perp E_2$, and conversely an isometry $E/\Gamma\to(E_1/\Gamma_1)\times(E_2/\Gamma_2)$ has a lift whose linear part carries $\Gamma$ onto $\Gamma_1\oplus\Gamma_2$.
+\end{proof}
+
+\paragraph{Reconstructing a torus from a table.}
+If $D=RGR^t$ is the Gram matrix of a listed row basis $R$, its dual basis has Gram matrix $D^{-1}$. This gives the torus as $\R^n/\Z^n$ with metric $D^{-1}$. For a doubled matrix $E'=2D$ in the data, use $2(E')^{-1}$.
+
+\section{A short-basis lemma}
+
+\begin{lemma}\label{lem:short}
+Let $\Lambda$ be a lattice whose minimum $\mu$ is attained on exactly one line, and let $\nu$ be the least squared length in $\Lambda$ greater than $\mu$.
+\begin{enumerate}
+\item[(i)] If $\Lambda=\Lambda_1\oplus\Lambda_2$ orthogonally, then every $v\in\Lambda$ with $Q(v)<\mu+\nu$ lies in $\Lambda_1$ or in $\Lambda_2$.
+\item[(ii)] Let $S\subset\Lambda$ be a set of nonzero vectors of squared length less than $\mu+\nu$ that spans $E$ over $\R$, and suppose the graph on $S$ joining $u$ and $v$ whenever $\pair{u}{v}\ne0$ is connected. Then $\Lambda$ is orthogonally indecomposable.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $v=v_1+v_2$ with $v_i\in\Lambda_i$, so $Q(v)=Q(v_1)+Q(v_2)$. If both components are nonzero, each has squared length at least $\mu$. They cannot both have squared length $\mu$ because two orthogonal nonzero vectors lie on different lines, and only one line has squared length $\mu$. So one of them has squared length at least $\nu$, and $Q(v)\ge\mu+\nu$.
+
+(ii) By (i) each $s\in S$ lies in $\Lambda_1$ or in $\Lambda_2$, and not in both since $s\ne0$. If $s\in\Lambda_1$ and $\pair{s}{s'}\ne0$, then $s'\notin\Lambda_2$, so $s'\in\Lambda_1$. By connectedness all of $S$ lies in one summand, say $\Lambda_1$. Then $E_1=E$, so $E_2=0$ and $\Lambda_2=0$.
+\end{proof}
+
+\begin{remark}
+The strict inequality matters. In an orthogonal sum $\Z e\oplus\Z f$ with $\mu=Q(e)<Q(f)=\nu\le4\mu$ (for instance $Q(e)=1$, $Q(f)=2$) the vector $e+f$ has squared length $\mu+\nu$ and lies in neither summand. The set $S$ need not be a basis. We use bases because the absolute value of their determinant also certifies the index. The usual bound $2\mu$ would miss basis vectors of squared length $256$ and $272$ in dimension five. A similar argument with short vectors and nonzero inner products proves the irreducibility of the triple in~\cite[v1, Theorem~4]{MRR}.
+\end{remark}
+
+\section{Dimension five}\label{sec:five}
+
+\subsection{The four lattices}
+Use integer coordinates $(x,y,r,s,z)=(x_1,x_2,x_3,x_4,z)$, in this order, and put
+\[
+  A=x^2+3y^2+12z^2,\qquad B=3r^2+13s^2,\qquad Q=7A+B .
+\]
+So $Q=7x^2+21y^2+3r^2+13s^2+84z^2$, $G=\operatorname{diag}(7,21,3,13,84)$ and $\pair{u}{v}=7xx'+21yy'+3rr'+13ss'+84zz'$, where all inner products in this section are in this undoubled scale. For $i\in\{2,3,4\}$ let $\{i,j,k\}=\{2,3,4\}$ and let $L_i$ be the set of vectors with
+\[
+  x_1\equiv x_2\equiv x_3\equiv x_4\pmod4,\quad z\equiv x_1\pmod2,\quad
+  T_i:=x_1+x_i-x_j-x_k\equiv4(x_1-z)\pmod{16}.
+\]
+For $F$ put $b=s$ and require
+\[
+  h:=(r-s)/4\in\Z,\qquad z\equiv h\pmod2,\qquad (x,y)\equiv(h-2b-2z,\ h+2b-2z)\pmod8 .
+\]
+These are subgroups of index $512$ in $\Z^5$. For $L_i$ the conditions contribute the factors $4^3$ (the residues of $x_2,x_3,x_4$), $2$ (the parity of $z$) and $4$ (the value of $T_i/4$ modulo four, adjusted by $x_i$ in steps of four). For $F$ they contribute $4$ ($r\equiv s$), $2$ (the parity of $z$) and $8^2$ (the residues of $x,y$).
+
+\subsection{Equal spectra}
+
+\begin{proposition}\label{prop:bij5}
+There are bijections $L_i\to L_j$ for $i,j\in\{2,3,4\}$ and $L_3\to F$ that preserve both $A$ and $B$. Consequently the four lattices have the same representation numbers for every form $\alpha A+\beta B$ with $\alpha,\beta>0$, in particular for $Q$.
+\end{proposition}
+
+\begin{proof}
+\emph{From $L_i$ to $L_j$.} For $i=j$ take the identity. For $i\ne j$, if $x_1$ is even, all of $x_1,\dots,x_4$ are even. Negate $x_i$ and $x_j$. The common residue modulo four is unchanged, the right-hand side $4(x_1-z)$ is unchanged, and the new $T_j$ equals the old $T_i$. If $x_1$ is odd, then $z$ is odd and $T_j-T_i=2(x_j-x_i)\in\{0,8\}\pmod{16}$, so we negate $z$ exactly when $x_j-x_i\equiv4\pmod8$, which changes $4(x_1-z)$ by $8z\equiv8\pmod{16}$. Only signs change, so $A$ and $B$ are kept. The same rule maps $L_j$ back to $L_i$ and inverts the first map. The parity of $x_1$ is kept, the even rule is an involution, and in the odd case $x_i,x_j$ are unchanged and the test $x_j-x_i\equiv4\pmod8$ is symmetric in $i$ and $j$.
+
+\emph{Parameters on $L_3$.} For $v\in L_3$ put
+\[
+  h=(r-s)/4,\qquad b=s,\qquad k=(x-y)/4,\qquad a=y+k,
+\]
+so that $x=a+3k$, $y=a-k$, $r=b+4h$. In these parameters the conditions defining $L_3$ are equivalent to
+\[
+  k\equiv h\pmod2,\qquad a\equiv b+k\pmod4,\qquad z\equiv b-h-k\pmod4.
+\]
+Indeed $T_3=4(k+h)$, and the common residue gives $x\equiv b\pmod4$. Given the last two congruences, $x\equiv a+k\equiv b\pmod2$ and $z\equiv b-h-k\pmod4$, so $z\equiv x\pmod2$ exactly when $h+k$ is even. The two energies are
+\[
+  A=4a^2+12k^2+12z^2,\qquad B=16\bigl(b+\tfrac34h\bigr)^2+39h^2 .
+\]
+Write the image in $F$ as $(X,Y,b'+4h,b',Z)$, keeping $h$.
+
+\emph{Even $h$.} Put $b'=-b-\tfrac32h$, $X=2a$, $Y=-2z$, $Z=-k$. This reflects the square in $B$ and permutes the three terms of $A$, so both energies are kept. Here $Z\equiv h\equiv0\pmod2$, and modulo eight the required values of $X,Y$ are $2b+2k+4h$ and $-2b+2k-2h$. Since $4h\equiv0\pmod8$ and $2h\equiv0\pmod4$, these requirements are exactly the two congruences for $a$ and $z$ modulo four. Conversely, in $F$ with $h$ even the entries $X,Y$ are even, and the four assignments invert over the integers.
+
+\emph{Odd $h$.} Keep $b'=b$ and put
+\[
+  X=a-3z,\qquad Y=a+z,\qquad Z\in\{k,-k\}\ \text{ with }\ 2Z\equiv h+2b-Y\pmod8 .
+\]
+Here $Y\equiv2b-h\pmod4$, so the right-hand side is $2$ modulo $4$, and since $k$ is odd exactly one sign works. Also $X-Y=-4z\equiv-4b\pmod8$. These are exactly the conditions of $F$, and $X^2+3Y^2=4a^2+12z^2$. Conversely put $z=(Y-X)/4$ and $a=Y-z$. The congruences of $F$ give $z\equiv b\pmod2$ and $Y\equiv2b-h\pmod4$, so $a-b$ is odd. Choose the unique $k\in\{Z,-Z\}$ with $k\equiv a-b\pmod4$. Then $z\equiv b-h-k\pmod4$. Going forward and back returns $z$ and $a$, and $k$ is the only sign with $k\equiv a-b\pmod4$. Going back and forward returns $X$ and $Y$, and $Z$ is the only sign with $2Z\equiv h+2b-Y\pmod8$. So the two maps are mutually inverse.
+\end{proof}
+
+\paragraph{Two worked points.} The vector $(1,1,1,1,1)\in L_3$ has $h=0$, $b=1$, $k=0$, $a=1$. The even rule gives $b'=-1$, $X=2$, $Y=-2$, $Z=0$, that is $(2,-2,-1,-1,0)\in F$, and both vectors have $A=16$, $B=16$, $Q=128$. The vector $(2,-2,2,-2,0)\in L_3$ has $h=1$, $b=-2$, $k=1$, $a=-1$. The odd rule gives $X=Y=-1$ and $2Z\equiv1-4+1\equiv6\pmod8$, so $Z=-1$, and the image is $(-1,-1,2,-2,-1)\in F$ with $A=16$, $B=64$, $Q=176$.
+
+\subsection{The first shells}
+
+\begin{lemma}\label{lem:first5}
+In each of the four lattices the minimum $128$ is attained on exactly one line, the next squared length is $160$, and the shells of $176$ and $304$ each consist of exactly one line.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:bij5} it suffices to treat $L_2$. On $L_2$ the common residues make $A$ divisible by $8$. If $x_1$ is odd then $A\equiv1+3+12\equiv0\pmod8$, and if $x_1$ is even then $z$ is even and $x=2x'$, $y=2y'$ with $x'\equiv y'\pmod2$, so $A\equiv4(x'^2+3y'^2)\equiv0\pmod8$. Moreover $A=8$ is impossible. In the odd case $A\ge1+3+12$, and in the even case $A\ge48$ if $z\ne0$, while for $z=0$ the smallest nonzero value of $x^2+3y^2$ with $x,y$ even and $x\equiv y\pmod4$ is $16$, attained at $|x|=|y|=2$ and at $(x,y)=(\pm4,0)$.
+
+\emph{Up to $160$.} Here $A\le22$, so $A\in\{0,16\}$. If $A=0$ then $x_1=0$, so $r,s\equiv0\pmod4$, and $T_2\equiv0$ gives $r+s\equiv0\pmod{16}$. The bound $3r^2+13s^2\le160$ forces $s=0$ and then $r=0$. If $A=16$ then $B\le48$. In the odd case $|x|=|y|=|z|=1$. After orienting $y=1$, $x=s=1$ and $r\in\{1,-3\}$, and $T_2=1-r\equiv4(1-z)\pmod{16}$ leaves only $r=1$, $z=1$, giving the vector $(1,1,1,1,1)$ of squared length $128$. In the even case $z=0$. A solution with $|x|=|y|=2$ would force $r,s\equiv2\pmod4$ and $13s^2\ge52$, so $y=0$. After orienting $x=4$, $s=0$ and $T_2=4-r\equiv0\pmod{16}$ forces $r=4$, giving the vector $(4,0,4,0,0)$ of squared length $160$.
+
+\emph{At $176$ and $304$.} Solving $3r^2+13s^2=Q-7A$ with $A\in\{0,8,16,\dots\}$ and $|s|\le4$ gives only $(A,|r|,|s|)=(16,2,2)$ and $(8,1,3)$ at $176$, and $(16,8,0)$ and $(16,5,3)$ at $304$. Discard $A=8$. For $|r|=|s|=2$ one needs $|x|=|y|=2$, $z=0$ and $T_2=\pm8$, which leaves $\pm(2,2,-2,-2,0)$. For $(8,0)$ one needs $x=\pm4$, $y=z=0$, which fails $T_2$. For $(5,3)$ orient $r=5$. Then $s=-3$, $x=y=1$, and $T_2$ forces $z=1$, leaving $\pm(1,1,5,-3,1)$.
+\end{proof}
+
+\subsection{Separation}
+
+\begin{proposition}\label{prop:sep5}
+Let $\pm u$ and $\pm v$ be the shells of $176$ and $304$. Then $|\pair{u}{v}|$ equals $104$, $80$, $136$ and $8$ on $L_2$, $L_3$, $L_4$ and $F$. Hence the four lattices, and the four tori, are pairwise non-isometric.
+\end{proposition}
+
+\begin{proof}
+The representatives below satisfy the defining congruences and have the stated squared lengths. An isometry maps the unique line of each squared length onto the corresponding line, so it preserves $|\pair{u}{v}|$.
+\[
+\begin{array}{c|rr|r}
+  & Q(u)=176 & Q(v)=304 & |\pair{u}{v}|\\ \midrule
+ L_2 & (2,2,-2,-2,0) & (1,1,5,-3,1) & 104\\
+ L_3 & (2,-2,2,-2,0) & (1,1,5,-3,-1) & 80\\
+ L_4 & (2,-2,-2,2,0) & (1,1,5,-3,-1) & 136\\
+ F   & (1,1,-2,2,1) & (2,2,8,0,0) & 8
+\end{array}
+\]
+For instance, on $L_2$ we find $\pair{u}{v}=7\cdot2+21\cdot2-3\cdot10+13\cdot6+0=104$.
+\end{proof}
+
+\begin{remark}\label{rem:early}
+Why go as far as $304$? Consider the five shells at $128,160,176,208,288$. Each consists of one line. For the last two, the calculation of Lemma~\ref{lem:first5} gives $A=24$, with $(|r|,|s|)=(3,1)$ and $(1,3)$ respectively. The other numerical options are $A=0$, $r=0$, $|s|=4$ at $208$ (which fails $T_2$), and $A=32$ at $288$ (impossible modulo three). Orienting $x=3$ gives $(3,-1,3,-1,-1)$ and $(3,-1,-1,3,-1)$ in $L_2$. The small box of Section~\ref{sec:check} gives no other single-line shell below $304$. On these five lines $L_3$ and $F$ have identical absolute products. In the order above, the upper triangle, read by rows and omitting its diagonal, is
+\[
+   (16,48,80,48),\quad (32,48,96),\quad (128,0),\quad (48).
+\]
+\end{remark}
+
+\begin{remark}\label{rem:family}
+Proposition~\ref{prop:bij5} gives equal spectra for every metric $tA+B$ with $t>0$. The separation above is proved for $t=7$ only, and it does depend on $t$. For example, at $t=13$ the form $13A+B=13x^2+39y^2+3r^2+13s^2+156z^2$ is preserved by the exchange of the coordinates $x=x_1$ and $s=x_4$, and this exchange maps $L_2$ onto $L_3$. The residue conditions are kept since $x_4\equiv x_1\pmod4$, and $T_3$ of the image equals $-T_2\equiv-4(x_1-z)\equiv4(x_4-z)\pmod{16}$ because $x_1+x_4-2z\equiv0\pmod4$. The same computation maps $L_3$ into $L_2$, and the exchange is an involution. So $L_2$ and $L_3$ are isometric for $13A+B$. We make no claim about other values of $t$.
+\end{remark}
+
+\subsection{Bases and indecomposability}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|ccccc|c}
+ & $b_1$ ($128$) & $b_2$ ($160$) & $b_3$ ($176$) & $b_4$ ($256$) & $b_5$ & $\det$\\ \midrule
+ $L_2$ & $(1,1,1,1,1)$ & $(4,0,4,0,0)$ & $(2,2,-2,-2,0)$ & $(0,0,4,-4,0)$ & $(3,-1,-5,-1,1)$ ($256$) & $-512$\\
+ $L_3$ & $(1,1,1,1,1)$ & $(4,0,-4,0,0)$ & $(2,-2,2,-2,0)$ & $(0,0,4,4,0)$ & $(2,2,6,-2,0)$ ($272$) & $512$\\
+ $L_4$ & $(1,1,1,1,1)$ & $(4,0,4,0,0)$ & $(2,-2,-2,2,0)$ & $(0,0,4,4,0)$ & $(1,1,-7,1,-1)$ ($272$) & $-512$\\
+ $F$ & $(2,-2,-1,-1,0)$ & $(1,1,-4,0,-1)$ & $(1,1,-2,2,1)$ & $(0,0,4,4,0)$ & $(4,0,7,-1,0)$ ($272$) & $-512$
+\end{tabular}
+\caption{Bases of the four lattices in coordinates $(x,y,r,s,z)$, with squared lengths in parentheses. For $j=2,\dots,5$ the rows of products $\pair{b_1}{b_j}$ are $(40,24,-40,56)$, $(16,-48,64,48)$, $(40,-8,64,-64)$ and $(-16,-48,-64,48)$ in the same order.}
+\label{tab:bases5}
+\end{table}
+
+\begin{proposition}\label{prop:indec5}
+Table~\ref{tab:bases5} gives bases for $L_2$, $L_3$, $L_4$ and $F$. These lattices and their duals are orthogonally indecomposable. None of the four tori is a Riemannian product of two positive-dimensional flat tori.
+\end{proposition}
+
+\begin{proof}
+Each vector satisfies the defining congruences. Stacking the five vectors for each lattice as rows gives a determinant of absolute value $512$, the index, so they form a basis. By Lemma~\ref{lem:first5}, $\mu=128$ on one line and $\nu=160$, so the threshold of Lemma~\ref{lem:short} is $288$. All squared lengths in the table are at most $272$, and $b_1$ has nonzero product with each of the other four vectors. Lemma~\ref{lem:short}(ii) applies, and Lemma~\ref{lem:dual} carries the conclusion to the period lattices and the tori.
+\end{proof}
+
+\paragraph{A second check of non-isometry.}
+Table~\ref{tab:bases5} also gives a test using only the unique lines at $128$ and $176$ and a lattice invariant. The gcd of the Gram entries is independent of the chosen basis because every lattice inner product is an integral combination of those entries. In table order the pairs
+\[
+  \bigl(|\pair{b_1}{b_3}|,\ \gcd_{i,j}\pair{b_i}{b_j}\bigr)
+  \quad\text{are}\quad (24,8),\ (48,16),\ (8,8),\ (48,8).
+\]
+Thus the gcd distinguishes $L_3$ from $F$ even though their two short lines give the same absolute product.
+
+\clearpage
+\section{Dimension six}\label{sec:six}
+
+\subsection{The eight lattices}
+For $X=(X_1\,|\,X_2\,|\,X_3)$ with $X_i\in\Z^2$ put
+\[
+  q(X)=\tr(BX^tHX),\qquad
+  H=\begin{pmatrix}1&-\tfrac12\\-\tfrac12&1\end{pmatrix},\qquad
+  B=\begin{pmatrix}4&1&2\\1&9&4\\2&4&9\end{pmatrix},
+\]
+so $\pair{X}{Y}=\tr(BX^tHY)$. Flattening $X$ column by column gives $G=B\otimes H$. We report squared lengths as integers $q$ and double all Gram entries to make them integral. Write $h(s,t)=s^2-st+t^2$ for the column norm and $x=\binom10$, $y=\binom01$, $z=\binom{-1}{-1}$ for the three units up to sign, so $x+y+z=0$. For signed units put $k(u,w)=2u^tHw$. Then $k(u,u)=2$ and $k(u,w)=-1$ for distinct $u,w\in\{x,y,z\}$, and $k$ changes sign with either argument. Order $\{y,z\}$ as $(b,d)$ and choose $a\in\{x,d\}$ and $c\in\{x,b\}$ independently. The eight labels $abc$ are listed in Table~\ref{tab:match}.
+Let $M_{abc}$ be the set of integer matrices whose reduction modulo two lies in the binary span $C_{abc}$ of
+\[
+  P=(a,0,b),\qquad U=(y,x,0),\qquad R=(c,-d,d).
+\]
+As shown below, $\dim C_{abc}=3$, so $M_{abc}$ has index $8$ in $\Z^6$.
+
+\subsection{Equal spectra}
+
+\begin{proposition}\label{prop:bij6}
+The eight lattices $M_{abc}$ have the same representation numbers for $q$.
+\end{proposition}
+
+\begin{proof}
+Regard a binary word $w=(w_1,w_2,w_3)\in C_{abc}$ as the linear map $\F_2^3\to\F_2^2$, $\kappa\mapsto\sum\kappa_iw_i$. Each of the seven nonzero words has rank two. This is clear for $P,U,R$. For $P+U$, $P+R$, $U+R$ and $P+U+R$ the last two columns are, modulo two, $(x,b)$, $(d,x)$, $(b,d)$ and $(b,x)$, which are distinct nonzero columns. In particular the seven sums are nonzero, so $C_{abc}$ has dimension three. Identify a one-dimensional binary kernel with its unique nonzero vector. Each nonzero word kills exactly one nonzero $\kappa\in\F_2^3$. Conversely, for a fixed $\kappa\ne0$ the evaluation $w\mapsto w\kappa$ maps the three-dimensional space $C_{abc}$ to $\F_2^2$, so some nonzero word kills $\kappa$. Hence $w\mapsto\ker w$ is a bijection from the nonzero words of $C_{abc}$ to the nonzero vectors of $\F_2^3$.
+
+Given two labels, match the nonzero words $w$ and $w'$ with the same kernel. Both identify the same quotient with $\F_2^2$, so $w'=\gamma w$ for a unique $\gamma\in GL_2(\F_2)$. For a permutation $\sigma$ of $\{x,y,z\}$ let $g_\sigma=(\sigma(x)\,|\,\sigma(y))$. Then $g_\sigma u=\sigma(u)$ for $u\in\{x,y,z\}$, $g_\sigma^tHg_\sigma=H$ (both sides have the values $k=2$ on equal and $k=-1$ on distinct units), $g_\sigma\in GL_2(\Z)$ with $g_\sigma^{-1}=g_{\sigma^{-1}}$, and reduction modulo two maps the six matrices $g_\sigma$ bijectively onto $GL_2(\F_2)$. Let $\sigma$ be the permutation with $\bar g_\sigma=\gamma$. The map $X\mapsto g_\sigma X$ sends the set of integer lifts of $w$ bijectively onto the set of integer lifts of $w'$ and preserves $X^tHX$, hence $q$. Using the identity on the even matrices, we obtain a bijection $\varphi\colon M_{abc}\to M_{a'b'c'}$ preserving $q$. Its inverse is the same construction from $M_{a'b'c'}$ to $M_{abc}$, with the permutations $\sigma^{-1}$. Table~\ref{tab:match} lists the permutations from every lattice to $M_{xyx}$. Between two lattices, compose one map with the inverse of the other.
+\end{proof}
+
+\clearpage
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccc}
+\toprule
+$abc$ & $e_1$ & $e_2$ & $e_3$ & $e_1{+}e_2$ & $e_1{+}e_3$ & $e_2{+}e_3$ & $e_1{+}e_2{+}e_3$\\\midrule
+$xyx$ & $P{+}R$ & $P$ & $U$ & $P{+}U{+}R$ & $U{+}R$ & $R$ & $P{+}U$\\
+$xyy$ & $U{+}R$; $(y,z,x)$ & $P$ & $U$ & $P{+}R$; $(x,z,y)$ & $P{+}U{+}R$; $(z,y,x)$ & $R$; $(y,x,z)$ & $P{+}U$\\
+$zyx$ & $P{+}U{+}R$; $(x,z,y)$ & $P$; $(z,y,x)$ & $U$ & $P{+}U$; $(y,x,z)$ & $U{+}R$ & $R$ & $P{+}R$; $(y,z,x)$\\
+$zyy$ & $U{+}R$; $(y,z,x)$ & $P$; $(z,y,x)$ & $U$ & $P{+}U$; $(y,x,z)$ & $P{+}R$; $(z,x,y)$ & $R$; $(y,x,z)$ & $P{+}U{+}R$; $(y,x,z)$\\
+$xzx$ & $P{+}R$; $(x,z,y)$ & $P$; $(x,z,y)$ & $U$ & $U{+}R$; $(z,x,y)$ & $P{+}U$; $(y,x,z)$ & $R$; $(x,z,y)$ & $P{+}U{+}R$; $(y,z,x)$\\
+$xzz$ & $P{+}U{+}R$ & $P$; $(x,z,y)$ & $U$ & $P{+}R$ & $P{+}U$; $(y,x,z)$ & $R$; $(y,z,x)$ & $U{+}R$; $(z,y,x)$\\
+$yzx$ & $P{+}U$; $(z,y,x)$ & $P$; $(z,x,y)$ & $U$ & $U{+}R$; $(z,x,y)$ & $P{+}U{+}R$; $(z,x,y)$ & $R$; $(x,z,y)$ & $P{+}R$; $(y,x,z)$\\
+$yzz$ & $P{+}U$; $(z,y,x)$ & $P$; $(z,x,y)$ & $U$ & $P{+}U{+}R$; $(x,z,y)$ & $P{+}R$; $(z,y,x)$ & $R$; $(y,z,x)$ & $U{+}R$; $(z,y,x)$\\
+\bottomrule
+\end{tabular}
+\caption{Each column gives the word of $M_{abc}$ with the indicated kernel $e$ and the permutation $\sigma_e$ from $M_{abc}$ to $M_{xyx}$, written as the triple of images of $(x,y,z)$. We omit the triple when $\sigma_e$ is the identity. On that coset the map is $X\mapsto g_{\sigma_e}X$, and its inverse uses $\sigma_e^{-1}$. For example, for $e=e_1$ from $M_{xyy}$ the coset $\{(2m,\,y+2n,\,z+2p)\}$ of $U+R$ is mapped by $\sigma=(y,z,x)$, $g_\sigma=\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$, onto the coset $\{(2g_\sigma m,\,z+2g_\sigma n,\,x+2g_\sigma p)\}$ of $P+R$ in $M_{xyx}$.}
+\label{tab:match}
+\end{table}
+
+\subsection{The first three lines and separation}
+
+\begin{lemma}\label{lem:first6}
+In each $M_{abc}$ the only nonzero vectors with $q\le13$ are $\pm P$, $\pm U$ and $\pm R$, with $q(P)=11$, $q(U)=12$ and $q(R)=13$.
+\end{lemma}
+
+\begin{proof}
+The leading principal minors of $4B-13I$ are $3$, $53$ and $3$, so $4B-13I$ is positive definite and $q(X)>\tfrac{13}4\sum_ih(X_i)$ for $X\ne0$. Thus $0<q(X)\le13$ forces $\sum_ih(X_i)<4$. The positive values of $h$ below four are $1$ and $3$ (since $h(s,t)\equiv(s+t)^2\pmod3$, the value $2$ does not occur). If only one column is nonzero, its word has binary rank at most one, so the word is zero and the column is even, of norm at least $4$. So at least two columns are occupied, and each has norm $1$, since a column of norm $3$ and a second nonzero column already give $\sum_ih(X_i)\ge4$. Thus all nonzero columns are among $\pm x,\pm y,\pm z$.
+
+If exactly two columns are occupied, they have different directions, since the word has rank two, and then $k(X_i,X_j)=\pm1$. On the supports $\{1,3\}$, $\{1,2\}$, $\{2,3\}$ the squared lengths are $13\pm2$, $13\pm1$ and $18\pm4$. Each support occurs in exactly one word, the one whose kernel is the remaining basis vector. With three unit columns $v_1,v_2,v_3$ the squared length is $22+k_{12}+2k_{13}+4k_{23}$, where $k_{ij}=k(v_i,v_j)$. If $v_2\ne\pm v_3$ then $k_{23}=\pm1$, and the Cauchy--Schwarz inequality $|k_{12}+2k_{13}|\le2\sqrt{h(v_2+2v_3)}=2\sqrt{5+2k_{23}}$ gives $q\ge22+4k_{23}-2\sqrt{5+2k_{23}}>13$. If $v_2=v_3$ then $q=30+3k_{12}\ge24$. If $v_2=-v_3$ then $v_1\ne\pm v_3$ by rank, $k_{12}=-k_{13}$ and $q=14+k_{13}$ with $k_{13}=\pm1$, and the kernel $e_2+e_3$ fixes the word. For example, in $M_{xyx}$ the vector $R=(x,-z,z)$ has $k_{12}=1$, $k_{13}=-1$, $k_{23}=-2$ and $q=22+1-2-8=13=14+k_{13}$. With the other sign, $(x,z,-z)$ has $q=15$.
+
+So the values $11$, $12$, $13$ occur on supports $\{1,3\}$, $\{1,2\}$ and on three columns with $v_2=-v_3$, each in exactly one word. Within the word the columns are fixed up to sign, and the length $11$, $12$ or $13$ forces the relative signs (on $\{1,3\}$, for instance, $k(X_1,X_3)=-1$ is needed), so each value occurs on exactly one line. The printed $P$, $U$, $R$ have these words and, since $a\ne b$ and $c\ne d$, these lengths.
+\end{proof}
+
+\clearpage
+\begin{proposition}\label{prop:sep6}
+The absolute doubled products $|2\pair{P}{U}|$, $|2\pair{P}{R}|$, $|2\pair{U}{R}|$ are
+\[
+\begin{array}{c|rrrrrrrr}
+ abc & xyx & xyy & zyx & zyy & xzx & xzz & yzx & yzz\\ \midrule
+ PU & 2 & 2 & 5 & 5 & 8 & 8 & 1 & 1\\
+ PR & 0 & 6 & 9 & 3 & 0 & 6 & 9 & 3\\
+ UR & 2 & 11 & 2 & 11 & 5 & 2 & 5 & 2
+\end{array}
+\]
+Keeping any two rows of this table still distinguishes the eight columns. In particular the eight triples are distinct, so the eight lattices, and the eight tori (Section~\ref{sec:freq}), are pairwise non-isometric.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:first6} an isometry maps the lines of $P$, $U$ and $R$ to the corresponding lines, so it preserves the three absolute products. Expanding $2\pair{X}{Y}=\sum_{i,j}B_{ij}\,k(X_i,Y_j)$ over the nonzero columns gives
+\[
+\begin{aligned}
+ 2\pair{P}{U}&=4k(a,y)+k(a,x)+2k(b,y)+4k(b,x),\\
+ 2\pair{P}{R}&=4k(a,c)+k(a,d)+2k(b,c)+5k(b,d),\\
+ 2\pair{U}{R}&=4k(y,c)+k(y,d)+k(x,c)-5k(x,d),
+\end{aligned}
+\]
+and the table follows from the values of $k$. For instance, for $xyx$ one finds $2\pair{P}{U}=4\cdot(-1)+2+2\cdot2+4\cdot(-1)=-2$.
+\end{proof}
+
+\subsection{Bases and indecomposability}
+
+\begin{table}[!ht]
+\centering
+\begin{tabular}{c|cccccccc}
+ $abc$ & $xyx$ & $xyy$ & $zyx$ & $zyy$ & $xzx$ & $xzz$ & $yzx$ & $yzz$\\ \midrule
+ $v$ & $y$ & $-x$ & $0$ & $z$ & $y$ & $0$ & $-x$ & $z$\\
+ $q(V)$ & $18$ & $15$ & $14$ & $15$ & $15$ & $14$ & $15$ & $18$
+\end{tabular}
+\caption{The basis $P,\ U,\ R,\ (2x,0,0),\ (2y,0,0),\ V=(v,b,x)$ of $M_{abc}$.}
+\label{tab:six}
+\end{table}
+
+\begin{proposition}\label{prop:indec6}
+The six matrices $P$, $U$, $R$, $(2x,0,0)$, $(2y,0,0)$, $V=(v,b,x)$, with $v$ from Table~\ref{tab:six}, form a basis of $M_{abc}$. The eight lattices and their duals are orthogonally indecomposable. None of the eight tori is a Riemannian product of two positive-dimensional flat tori.
+\end{proposition}
+
+\begin{proof}
+Modulo two, $V$ represents $P+U+R=(a+y+c,\ b,\ x)$, since $x+d\equiv b$ and $b+d\equiv x$. The column $v$ is zero or a unit with the residue of $a+y+c$, with the sign of Table~\ref{tab:six}. the sign does not affect membership or the determinant. The two even rows lie in $M_{abc}$. Expanding the determinant along the two doubled unit rows gives $4$ times the determinant of the last two columns of $P,U,R,V$. In the integral basis $(x,b)$ of $\Z^2$, with $d=-x-b$, these are $(0,b)$, $(x,0)$, $(-d,d)$, $(b,x)$, with determinant $\pm2$. So the determinant is $\pm8$, the index, and the six rows form a basis.
+
+The squared lengths are $11$, $12$, $13$, $16$, $16$ and $q(V)=14+4h(v)+k(v,b)+2k(v,x)$, which is $14$ for $v=0$ and $15$, $18$ or $21$ for a unit $v$ of either sign. By Lemma~\ref{lem:first6}, $\mu=11$ on one line and $\nu=12$, so the threshold of Lemma~\ref{lem:short} is $23$. All six lengths are below it. The two even basis vectors have doubled product $-16\ne0$. Each of $P,U,R,V$ has a nonzero product with one of them, since $\pair{(w,0,0)}{X}=w^tH(4X_1+X_2+2X_3)$ and the vectors $4X_1+X_2+2X_3$ are $2(2a+b)$, $4y+x$, $4c+d$ and $4v+b+2x$, which are nonzero because modulo two $2a+b\equiv b$ and the others reduce to $x$, $d$ and $b$. Lemma~\ref{lem:short}(ii) applies, and Lemma~\ref{lem:dual} carries the conclusion to the period lattices and the tori.
+\end{proof}
+
+\begin{remark}
+In dimension six the smaller threshold $2\mu=22$ also suffices, since every basis vector has squared length at most $21$ for either sign of $v$.
+\end{remark}
+
+\clearpage
+\setlength{\parskip}{1pt}
+\section{Checking the examples}\label{sec:check}
+
+Run \texttt{python -I -B check.py} beside \texttt{data.json}. The program uses only the Python standard library. It reconstructs the lattices, verifies the bases and Gram matrices, checks the separating products and tests the hypotheses of Lemma~\ref{lem:short}. The following bounds explain the finite checks.
+
+\paragraph{Residues in dimension five.} Each row lists the periods of the membership and sign tests in the indicated variables, followed by the number of admissible inputs tested, counting each ordered map separately.
+\[
+\begin{array}{c|c|c|r}
+ \text{map} & \text{variables} & \text{periods} & \text{tests}\\\midrule
+ L_i\to L_j,\ i\ne j & (x,y,r,s,z)&(16,16,16,16,4)&6\cdot512\\
+ L_3\to F & (a,k,h,b,z)&(8,4,8,8,8)&512\\
+ F\to L_3 & (X,Y,h,b',Z)&(16,16,8,8,4)&512
+\end{array}
+\]
+In the first row $z$ enters the congruence multiplied by four, and the sign test uses only differences modulo eight. In the second row $k$ occurs modulo four or as $2k$ modulo eight. A shift of $h$ by eight changes $3h/2$ by twelve, which leaves $2b'$ unchanged modulo eight. In the last row, changing $X$ or $Y$ by sixteen preserves the residues of $(Y-X)/4$ modulo four and of the halved entries modulo four. A shift of $Z$ by four preserves $2Z$ modulo eight. These periods keep the same branches in both directions. The equalities of energies on entire branches follow from the identities in Section~4.2.
+
+\paragraph{Cosets in dimension six.} For each of $8^2$ ordered pairs of lattices the check matches the seven nonzero words by kernel and verifies the integral lifts, for $448$ matches. The zero word uses the identity. The identity $g_\sigma^tHg_\sigma=H$ proves length preservation on the entire coset.
+
+\paragraph{Enumeration.} For $Q\le304$ the diagonal form gives coordinate bounds $(6,3,10,4,1)$ in absolute value. For $q\le22$ the bound in Lemma~\ref{lem:first6} gives $\sum_i h(X_i)\le6$. Since $4h(s,t)\ge3\max(s^2,t^2)$, all six entries have absolute value at most two. The program enumerates the nonzero vectors in these ranges and compares the shell counts. The bijections in Propositions~\ref{prop:bij5} and~\ref{prop:bij6} establish equality at every squared length.
+
+The optional command \texttt{python -I -B build\_data.py --check} regenerates all the data in memory and compares them byte for byte with \texttt{data.json}. The file \texttt{expected\_output.txt} gives the full output. The guide \texttt{VERIFY.md} explains how to regenerate the data and test a deliberately altered Gram matrix.
+
+\section*{Authorship and AI assistance}
+The author, bigjokker, used OpenAI Codex, Claude and AI assistants named Opus, L-Fable, Neon and Fable522 for research, proofs, code, testing, writing and internal review. Separate implementations checked the finite data. This preprint has no independent human referee report.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{MRR}
+G.~M{\aa}rdby, J.~Rowlett and F.~Rydell,
+\emph{Three's company in six dimensions: irreducible, isospectral, non-isometric flat tori},
+arXiv:2412.16709v1 [math.SP], 21 December 2024.
+\url{https://arxiv.org/abs/2412.16709v1}
+Published in Proc. Amer. Math. Soc. \textbf{154} (2026), no.~5, 2257--2266.
+\href{https://doi.org/10.1090/proc/17579}{doi:10.1090/proc/17579}
+\end{thebibliography}
+
+\end{document}
